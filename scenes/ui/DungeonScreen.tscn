@@ -22,60 +22,6 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0.08627451, 0.09411765, 0.11372549, 1)
 
-[node name="EndRunOverlay" type="ColorRect" parent="." unique_id=171314312]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-color = Color(0.20180815, 0.21577388, 0.25066784, 1)
-
-[node name="CenterContainer" type="CenterContainer" parent="EndRunOverlay" unique_id=1440345097]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="EndRunOverlay/CenterContainer" unique_id=1457927222]
-custom_minimum_size = Vector2(420, 220)
-layout_mode = 2
-mouse_filter = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="EndRunOverlay/CenterContainer/PanelContainer" unique_id=685325939]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=191514966]
-layout_mode = 2
-
-[node name="ResultTitleLabel" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=263070644]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="ResultReason" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=978351562]
-layout_mode = 2
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="ButtonsHBox" type="HBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=512454149]
-layout_mode = 2
-
-[node name="RetryButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=1416197110]
-layout_mode = 2
-text = "Начать заново"
-
-[node name="MenuButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=471998249]
-layout_mode = 2
-text = "В главное меню"
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=185999335]
 layout_mode = 1
 anchors_preset = 15
@@ -176,3 +122,57 @@ text = "Защита"
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 scroll_following = true
+
+[node name="EndRunOverlay" type="ColorRect" parent="." unique_id=171314312]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.20180815, 0.21577388, 0.25066784, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="EndRunOverlay" unique_id=1440345097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="EndRunOverlay/CenterContainer" unique_id=1457927222]
+custom_minimum_size = Vector2(420, 220)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="EndRunOverlay/CenterContainer/PanelContainer" unique_id=685325939]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=191514966]
+layout_mode = 2
+
+[node name="ResultTitleLabel" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=263070644]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ResultReason" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=978351562]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=512454149]
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=1416197110]
+layout_mode = 2
+text = "Начать заново"
+
+[node name="MenuButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=471998249]
+layout_mode = 2
+text = "В главное меню"
