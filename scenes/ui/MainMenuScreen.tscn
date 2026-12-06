@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b5ledt5nlaq2h"]
+
+[ext_resource type="Script" uid="uid://dft62d1nmpxgq" path="res://Scripts/ui/Main_Menu_Screen.gd" id="1_xkbva"]
+
+[node name="MainMenuScreen" type="Control" unique_id=1675793401]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xkbva")
+
+[node name="Background" type="ColorRect" parent="." unique_id=605815778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08627451, 0.09411765, 0.11372549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=696327891]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="CenterContainer" unique_id=74738800]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLable" type="Label" parent="CenterContainer/MenuBox" unique_id=322189655]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Глубины Аэтры: Спуск"
+horizontal_alignment = 1
+
+[node name="ProfileStatusLabel" type="Label" parent="CenterContainer/MenuBox" unique_id=45890244]
+layout_mode = 2
+text = "Профиль: загрузка..."
+horizontal_alignment = 1
+
+[node name="NewRunButton" type="Button" parent="CenterContainer/MenuBox" unique_id=800487407]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Новый забег"
+
+[node name="LeaderboardButton" type="Button" parent="CenterContainer/MenuBox" unique_id=772169124]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Рейтинг"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuBox" unique_id=1541595637]
+custom_minimum_size = Vector2(0.01, 44)
+layout_mode = 2
+text = "Выход"
+
+[node name="NicknameInput" type="LineEdit" parent="CenterContainer/MenuBox" unique_id=1948675935]
+layout_mode = 2
+placeholder_text = "Введите ник..."
+alignment = 1
+max_length = 20
+clear_button_enabled = true
+
+[connection signal="pressed" from="CenterContainer/MenuBox/NewRunButton" to="." method="_on_new_run_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuBox/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuBox/QuitButton" to="." method="_on_quit_button_pressed"]

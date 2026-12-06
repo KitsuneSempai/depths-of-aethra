@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://qxpf2r8ypqs1"]
+
+[ext_resource type="Script" uid="uid://sgntdbausriv" path="res://Scripts/ui/PartyBuilderScreen.gd" id="1_od2y1"]
+
+[node name="PartyBuilderScreen" type="Control" unique_id=1913861197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_od2y1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1578698978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08627451, 0.09411765, 0.11372549, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1736454194]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MainVBox" type="VBoxContainer" parent="MarginContainer" unique_id=1794730866]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/MainVBox" unique_id=1044968998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Сбор отряда (4 героя)"
+horizontal_alignment = 1
+
+[node name="ClassButtonsHBox" type="HBoxContainer" parent="MarginContainer/MainVBox" unique_id=126438536]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddTankButton" type="Button" parent="MarginContainer/MainVBox/ClassButtonsHBox" unique_id=1027038858]
+layout_mode = 2
+text = "+ Танк"
+
+[node name="AddDpsButton" type="Button" parent="MarginContainer/MainVBox/ClassButtonsHBox" unique_id=1596364525]
+layout_mode = 2
+text = "+ DPS"
+
+[node name="AddHealerButton" type="Button" parent="MarginContainer/MainVBox/ClassButtonsHBox" unique_id=1483474586]
+layout_mode = 2
+text = "+ Хилер"
+
+[node name="AddMageButton" type="Button" parent="MarginContainer/MainVBox/ClassButtonsHBox" unique_id=1215790756]
+layout_mode = 2
+text = "+ Маг"
+
+[node name="PartyListLabel" type="Label" parent="MarginContainer/MainVBox" unique_id=23849311]
+layout_mode = 2
+text = "Отряд пуст (0/4)"
+
+[node name="ActionsHBox" type="HBoxContainer" parent="MarginContainer/MainVBox" unique_id=1412325]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ClearButton" type="Button" parent="MarginContainer/MainVBox/ActionsHBox" unique_id=731705]
+layout_mode = 2
+text = "Очистить"
+
+[node name="BackButton" type="Button" parent="MarginContainer/MainVBox/ActionsHBox" unique_id=1408756606]
+layout_mode = 2
+text = "Назад"
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/MainVBox/ActionsHBox" unique_id=992139128]
+layout_mode = 2
+disabled = true
+text = "Подтвердить"
+
+[connection signal="pressed" from="MarginContainer/MainVBox/ClassButtonsHBox/AddTankButton" to="." method="_on_add_tank_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ClassButtonsHBox/AddDpsButton" to="." method="_on_add_dps_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ClassButtonsHBox/AddHealerButton" to="." method="_on_add_healer_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ClassButtonsHBox/AddMageButton" to="." method="_on_add_mage_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ActionsHBox/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ActionsHBox/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainVBox/ActionsHBox/ConfirmButton" to="." method="_on_confirm_button_pressed"]

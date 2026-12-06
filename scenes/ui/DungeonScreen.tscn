@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://di73obeiythkw"]
+
+[ext_resource type="Script" uid="uid://82vw0wwijllb" path="res://Scripts/ui/DungeonScreen.gd" id="1_y47la"]
+
+[node name="DungeonScreen" type="Control" unique_id=912270707]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_y47la")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1078654559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.08627451, 0.09411765, 0.11372549, 1)
+
+[node name="EndRunOverlay" type="ColorRect" parent="." unique_id=171314312]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.20180815, 0.21577388, 0.25066784, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="EndRunOverlay" unique_id=1440345097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="EndRunOverlay/CenterContainer" unique_id=1457927222]
+custom_minimum_size = Vector2(420, 220)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="EndRunOverlay/CenterContainer/PanelContainer" unique_id=685325939]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=191514966]
+layout_mode = 2
+
+[node name="ResultTitleLabel" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=263070644]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ResultReason" type="Label" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=978351562]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=512454149]
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=1416197110]
+layout_mode = 2
+text = "Начать заново"
+
+[node name="MenuButton" type="Button" parent="EndRunOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsHBox" unique_id=471998249]
+layout_mode = 2
+text = "В главное меню"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=185999335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RootVBox" type="VBoxContainer" parent="MarginContainer" unique_id=651447703]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/RootVBox" unique_id=1324219288]
+layout_mode = 2
+
+[node name="FloorLabel" type="Label" parent="MarginContainer/RootVBox/TopBar" unique_id=86477705]
+layout_mode = 2
+text = "Этаж: 1/10"
+
+[node name="ResourcesLabel" type="Label" parent="MarginContainer/RootVBox/TopBar" unique_id=470748407]
+layout_mode = 2
+text = "Свет: 100 | Провизия: 100"
+
+[node name="PhaseLabel" type="Label" parent="MarginContainer/RootVBox/TopBar" unique_id=1683747133]
+layout_mode = 2
+text = "Режим: Исследование"
+
+[node name="CenterHBox" type="HBoxContainer" parent="MarginContainer/RootVBox" unique_id=310510009]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MapView" type="RichTextLabel" parent="MarginContainer/RootVBox/CenterHBox" unique_id=82791450]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+bbcode_enabled = true
+
+[node name="SidePanel" type="VBoxContainer" parent="MarginContainer/RootVBox/CenterHBox" unique_id=603948180]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="PartyStatusLabel" type="Label" parent="MarginContainer/RootVBox/CenterHBox/SidePanel" unique_id=522094693]
+layout_mode = 2
+
+[node name="MoveGrid" type="GridContainer" parent="MarginContainer/RootVBox/CenterHBox/SidePanel" unique_id=278672454]
+layout_mode = 2
+columns = 3
+
+[node name="Spacer1" type="Control" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=1151755504]
+layout_mode = 2
+
+[node name="UpButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=341223975]
+layout_mode = 2
+text = "↑"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=1998429743]
+layout_mode = 2
+
+[node name="LeftButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=496329649]
+layout_mode = 2
+text = "←"
+
+[node name="DownButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=188343826]
+layout_mode = 2
+text = "↓"
+
+[node name="RightButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/MoveGrid" unique_id=1538570693]
+layout_mode = 2
+text = "→"
+
+[node name="CombatBox" type="VBoxContainer" parent="MarginContainer/RootVBox/CenterHBox/SidePanel" unique_id=1755494631]
+layout_mode = 2
+
+[node name="AttackButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/CombatBox" unique_id=321030041]
+layout_mode = 2
+text = "Атака"
+
+[node name="Skill1Button" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/CombatBox" unique_id=1739551119]
+layout_mode = 2
+text = "Умение 1"
+
+[node name="Skill2Button" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/CombatBox" unique_id=1161157262]
+layout_mode = 2
+text = "Умение 2"
+
+[node name="ItemButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/CombatBox" unique_id=617149316]
+layout_mode = 2
+text = "Предмет"
+
+[node name="DefendButton" type="Button" parent="MarginContainer/RootVBox/CenterHBox/SidePanel/CombatBox" unique_id=2105186633]
+layout_mode = 2
+text = "Защита"
+
+[node name="LogLabel" type="RichTextLabel" parent="MarginContainer/RootVBox" unique_id=1281781380]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+scroll_following = true

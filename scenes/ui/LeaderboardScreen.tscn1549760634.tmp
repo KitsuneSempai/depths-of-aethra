@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://dh6g8s18l64xg"]
+
+[sub_resource type="GDScript" id="GDScript_71gwo"]
+script/source = "extends Control
+
+const MAIN_MENU_SCENE_PATH = \"res://scenes/ui/MainMenuScreen.tscn\"
+const LeaderboardSystemScript := preload(\"res://Scripts/infrastructure/LeaderboardSystem.gd\"/LeaderboardSystem.gd\")
+
+@onready var leaderboard_text: RichTextLabel = $MarginContainer/VBoxContainer/ScrollContainer/LeaderboardText
+@onready var refresh_button: Button = $MarginContainer/VBoxContainer/ButtonsHBox/RefreshButton
+@onready var back_button: Button = $MarginContainer/VBoxContainer/ButtonsHBox/BackButton
+
+func _ready() -> void:
+	refresh_button.focus_mode = Control.FOCUS_NONE
+	back_button.focus_mode = Control.FOCUS_NONE
+
+	refresh_button.pressed.connect(_render_leaderboard)
+	back_button.pressed.connect(_on_back_pressed)
+
+	_render_leaderboard()
+
+func _render_leaderboard() -> void:
+	var entries: Array[Dictionary] = LeaderboardSystemScript.load_entries()
+	if entries.is_empty():
+		leaderboard_text.text = \"Записей пока нет. Сыграйте первый забег, чтобы попасть в рейтинг!\"
+		return
+
+	var current_guid: String = str(ProfileManager.player_guid) if \"player_guid\" in ProfileManager else \"\"
+	var lines: PackedStringArray = []
+	lines.append(\"[code]№  | Ник                  | Очки    | Этаж | Время  | ID[/code]\")
+	lines.append(\"[code]---+----------------------+---------+------+--------+----------[/code]\")
+
+	for i in range(entries.size()):
+		var entry: Dictionary = entries[i]
+		var rank := i + 1
+		var nick := str(entry.get(\"nickname\", \"Игрок\"))
+		var score := int(entry.get(\"score\", 0))
+		var depth := int(entry.get(\"depth\", 1))
+		var time_sec := int(entry.get(\"time_seconds\", 0))
+		var guid := str(entry.get(\"guid\", \"\"))
+		var short_id := guid.substr(0, 8) if guid.length() >= 8 else guid
+		var you_mark := \" ◀ ВЫ\" if (not current_guid.is_empty() and guid == current_guid) else \"\"
+
+		var row := \"[code]%2d | %-20s | %7d | %4d | %4d с | %s[/code]%s\" % [
+			rank,
+			nick.substr(0, 20),
+			score,
+			depth,
+			time_sec,
+			short_id,
+			you_mark
+		]
+		lines.append(row)
+
+	leaderboard_text.text = \"\\n\".join(lines)
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE_PATH)
+"
+
+[node name="LeaderboardScreen" type="Control" unique_id=1515287226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_71gwo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=76990032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.08627451, 0.09411765, 0.11372549, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1315714601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1661937016]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=131360465]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "ТАБЛИЦА ЛИДЕРОВ"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=857844139]
+layout_mode = 2
+text = "Формула очков: Этаж × 1000 − Время (сек)"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1520089669]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaderboardText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=590093489]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Загрузка рейтинга..."
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1536947577]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RefreshButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsHBox" unique_id=160228909]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Обновить"
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsHBox" unique_id=1558781418]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Назад в меню"
