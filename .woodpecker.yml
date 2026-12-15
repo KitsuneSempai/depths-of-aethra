@@ -3,41 +3,49 @@ when:
 
 steps:
   - name: unit-tests
-    image: bash
+    image: local
+    entrypoint: [cmd.exe, /c]
     commands:
-      - echo "=== [1/4] Unit Tests ==="
-      - call "C:\Users\Lis\Desktop\Game\DepthsOfAethra\tools\run_all_unit_tests.bat"
-      - if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+      - |
+        echo === [1/4] Unit Tests ===
+        call "C:\Users\Lis\Desktop\Game\DepthsOfAethra\tools\run_all_unit_tests.bat"
+        if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-staging
-    image: bash
+    image: local
+    entrypoint: [cmd.exe, /c]
     commands:
-      - echo "=== [2/4] Deploy to Staging ==="
-      - set "VER=build-%CI_COMMIT_SHA:~0,8%"
-      - if "%VER%"=="build-" set "VER=build-manual"
-      - if not exist "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" mkdir "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%"
-      - '"C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "C:\Users\Lis\Desktop\Game\DepthsOfAethra" --export-release "Windows Desktop" "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%\DepthsOfAethra.exe"'
-      - if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
-      - robocopy "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" "C:\Users\Lis\Desktop\Game\Deploys\staging" /MIR /NFL /NDL /NJH /NJS
-      - if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
-      - echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
+      - |
+        echo === [2/4] Deploy to Staging ===
+        set "VER=build-%CI_COMMIT_SHA:~0,8%"
+        if "%VER%"=="build-" set "VER=build-manual"
+        if not exist "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" mkdir "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%"
+        "C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "C:\Users\Lis\Desktop\Game\DepthsOfAethra" --export-release "Windows Desktop" "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%\DepthsOfAethra.exe"
+        if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+        robocopy "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" "C:\Users\Lis\Desktop\Game\Deploys\staging" /MIR /NFL /NDL /NJH /NJS
+        if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+        echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
 
   - name: e2e-staging
-    image: bash
+    image: local
+    entrypoint: [cmd.exe, /c]
     commands:
-      - echo "=== [3/4] E2E Tests against Staging ==="
-      - if not exist "C:\Users\Lis\Desktop\Game\Deploys\staging\DepthsOfAethra.exe" exit /b 1
-      - '"C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "C:\Users\Lis\Desktop\Game\DepthsOfAethra" --script res://Scripts/tests/run_e2e_tests.gd -- "C:\Users\Lis\Desktop\Game\Deploys\staging"'
-      - if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+      - |
+        echo === [3/4] E2E Tests against Staging ===
+        if not exist "C:\Users\Lis\Desktop\Game\Deploys\staging\DepthsOfAethra.exe" exit /b 1
+        "C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "C:\Users\Lis\Desktop\Game\DepthsOfAethra" --script res://Scripts/tests/run_e2e_tests.gd -- "C:\Users\Lis\Desktop\Game\Deploys\staging"
+        if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-production
-    image: bash
+    image: local
+    entrypoint: [cmd.exe, /c]
     commands:
-      - echo "=== [4/4] Deploy to Production ==="
-      - set "VER="
-      - set /p VER=<"C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
-      - if "%VER%"=="" exit /b 1
-      - if not exist "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" exit /b 1
-      - robocopy "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" "C:\Users\Lis\Desktop\Game\Deploys\production" /MIR /NFL /NDL /NJH /NJS
-      - if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
-      - echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\production\VERSION.txt"
+      - |
+        echo === [4/4] Deploy to Production ===
+        set "VER="
+        set /p VER=<"C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
+        if "%VER%"=="" exit /b 1
+        if not exist "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" exit /b 1
+        robocopy "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" "C:\Users\Lis\Desktop\Game\Deploys\production" /MIR /NFL /NDL /NJH /NJS
+        if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+        echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\production\VERSION.txt"
