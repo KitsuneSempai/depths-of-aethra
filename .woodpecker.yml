@@ -10,7 +10,7 @@ steps:
         call "C:\Users\Lis\Desktop\Game\DepthsOfAethra\tools\run_all_unit_tests.bat"
         if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
-- name: deploy-staging
+  - name: deploy-staging
     image: cmd.exe
     commands:
       - |
