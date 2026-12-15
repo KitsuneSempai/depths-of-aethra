@@ -3,8 +3,7 @@ when:
 
 steps:
   - name: unit-tests
-    image: local
-    entrypoint: [cmd.exe, /c]
+    image: cmd.exe
     commands:
       - |
         echo === [1/4] Unit Tests ===
@@ -12,8 +11,7 @@ steps:
         if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-staging
-    image: local
-    entrypoint: [cmd.exe, /c]
+    image: cmd.exe
     commands:
       - |
         echo === [2/4] Deploy to Staging ===
@@ -27,8 +25,7 @@ steps:
         echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
 
   - name: e2e-staging
-    image: local
-    entrypoint: [cmd.exe, /c]
+    image: cmd.exe
     commands:
       - |
         echo === [3/4] E2E Tests against Staging ===
@@ -37,8 +34,7 @@ steps:
         if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-production
-    image: local
-    entrypoint: [cmd.exe, /c]
+    image: cmd.exe
     commands:
       - |
         echo === [4/4] Deploy to Production ===
