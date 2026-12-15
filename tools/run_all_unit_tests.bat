@@ -4,5 +4,4 @@ set PROJECT_DIR="C:\Users\Lis\Desktop\Game\DepthsOfAethra"
 %GODOT_EXE% --headless --path %PROJECT_DIR% --script res://Scripts/tests/RunAllUnitTests.gd
 set EXIT_CODE=%ERRORLEVEL%
 echo Exit code: %EXIT_CODE%
-pause
 exit /b %EXIT_CODE%

@@ -3,12 +3,14 @@ when:
 
 steps:
   - name: unit-tests
+    image: bash
     commands:
       - echo "=== [1/4] Unit Tests ==="
       - call "C:\Users\Lis\Desktop\Game\DepthsOfAethra\tools\run_all_unit_tests.bat"
       - if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-staging
+    image: bash
     commands:
       - echo "=== [2/4] Deploy to Staging ==="
       - set "VER=build-%CI_COMMIT_SHA:~0,8%"
@@ -21,6 +23,7 @@ steps:
       - echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\staging\VERSION.txt"
 
   - name: e2e-staging
+    image: bash
     commands:
       - echo "=== [3/4] E2E Tests against Staging ==="
       - if not exist "C:\Users\Lis\Desktop\Game\Deploys\staging\DepthsOfAethra.exe" exit /b 1
@@ -28,6 +31,7 @@ steps:
       - if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
   - name: deploy-production
+    image: bash
     commands:
       - echo "=== [4/4] Deploy to Production ==="
       - set "VER="
