@@ -46,3 +46,4 @@ steps:
         robocopy "C:\Users\Lis\Desktop\Game\Deploys\releases\%VER%" "C:\Users\Lis\Desktop\Game\Deploys\production" /MIR /NFL /NDL /NJH /NJS
         if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
         echo %VER%> "C:\Users\Lis\Desktop\Game\Deploys\production\VERSION.txt"
+        exit /b 0
