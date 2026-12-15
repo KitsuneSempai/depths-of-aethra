@@ -77,19 +77,19 @@ func test_consume_step_and_light_depleted() -> void:
 	rs.light = 1
 	rs.supplies = 10
 
-	var light_depleted_count := 0
+	var light_depleted_hits: Array[int] = []
 	rs.light_depleted.connect(func() -> void:
-		light_depleted_count += 1
+		light_depleted_hits.append(1)
 	)
 
 	rs.consume_step([])
 	_assert_eq(rs.light, 0, "После шага с light=1 свет должен стать 0")
 	_assert_eq(rs.supplies, 9, "После шага провизия должна уменьшиться на 1")
-	_assert_eq(light_depleted_count, 1, "Сигнал light_depleted должен сработать при переходе в 0")
+	_assert_eq(light_depleted_hits.size(), 1, "Сигнал light_depleted должен сработать при переходе в 0")
 
 	rs.consume_step([])
 	_assert_eq(rs.light, 0, "Свет не должен уходить ниже 0")
-	_assert_eq(light_depleted_count, 1, "Сигнал light_depleted не должен повторяться, если свет уже был 0")
+	_assert_eq(light_depleted_hits.size(), 1, "Сигнал light_depleted не должен повторяться, если свет уже был 0")
 
 func test_starvation_damage_and_supplies_depleted() -> void:
 	var rs := ResourceSystemScript.new(100, 100)
