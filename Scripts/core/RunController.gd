@@ -30,6 +30,7 @@ var player_nickname: String = "Игрок"
 
 var _pending_enemy_pos: Vector2i = Vector2i(-1, -1)
 var _run_start_msec: int = 0
+var _restored_elapsed_seconds: int = 0
 var last_time_seconds: int = 0
 var last_score: int = 0
 
@@ -54,8 +55,15 @@ func attach_rating_client(p_network_client: NetworkClient, p_guid: String = "", 
 	if not p_nickname.strip_edges().is_empty():
 		player_nickname = p_nickname.strip_edges()
 
+func get_elapsed_seconds() -> int:
+	if _run_start_msec <= 0:
+		return maxi(0, _restored_elapsed_seconds)
+	var session_sec := maxi(0, int((Time.get_ticks_msec() - _run_start_msec) / 1000.0))
+	return maxi(0, _restored_elapsed_seconds) + session_sec
+
 func start_run(p_party: Array[Hero], start_depth: int = 1, seed_value: int = 0) -> void:
 	_run_start_msec = Time.get_ticks_msec()
+	_restored_elapsed_seconds = 0
 	last_time_seconds = 0
 	last_score = 0
 	party = p_party.duplicate()
@@ -73,8 +81,41 @@ func start_run(p_party: Array[Hero], start_depth: int = 1, seed_value: int = 0) 
 	current_depth = maxi(1, start_depth)
 	_load_depth(current_depth)
 	_set_phase(RunPhase.EXPLORING)
+	RunSaveService.save_run_state(self)
 	log_emitted.emit("Забег начат! Этаж %d." % current_depth)
 	run_started.emit(current_depth)
+
+func resume_saved_run() -> bool:
+	var state: Dictionary = RunSaveService.load_run_state()
+	if state.is_empty():
+		return false
+	var loaded_party: Array[Hero] = state.get("party", [])
+	if loaded_party.is_empty():
+		return false
+
+	_run_start_msec = Time.get_ticks_msec()
+	_restored_elapsed_seconds = maxi(0, int(state.get("elapsed_seconds", 0)))
+	last_time_seconds = 0
+	last_score = 0
+	party = loaded_party.duplicate()
+	exploration.attach_party(party)
+
+	var seed_val: int = int(state.get("seed", 0))
+	generator = DungeonGenerator.new(seed_val)
+	resources = ResourceSystem.new()
+	resources.light = maxi(0, int(state.get("light", resources.light)))
+	resources.supplies = maxi(0, int(state.get("supplies", resources.supplies)))
+	exploration.attach_resource_system(resources)
+	resources.light_depleted.connect(_on_light_depleted)
+	resources.supplies_depleted.connect(_on_supplies_depleted)
+
+	current_depth = maxi(1, int(state.get("depth", 1)))
+	_load_depth(current_depth)
+	_set_phase(RunPhase.EXPLORING)
+	RunSaveService.save_run_state(self)
+	log_emitted.emit("Забег восстановлен! Этаж %d." % current_depth)
+	run_started.emit(current_depth)
+	return true
 
 func move(dir: Vector2i) -> void:
 	if phase != RunPhase.EXPLORING:
@@ -129,6 +170,7 @@ func _on_exit_reached(depth: int) -> void:
 	resources.restore_light(15)
 	resources.restore_supplies(10)
 	_load_depth(next_depth)
+	RunSaveService.save_run_state(self)
 	log_emitted.emit("Спуск на этаж %d!" % next_depth)
 
 func _on_light_depleted() -> void:
@@ -155,15 +197,13 @@ func _on_combat_ended(victory: bool, reason: String) -> void:
 	else:
 		_pending_enemy_pos = Vector2i(-1, -1)
 		_set_phase(RunPhase.GAME_OVER)
+		RunSaveService.clear_save()
 		_finalize_run_score()
 		log_emitted.emit("Поражение: %s" % reason)
 		run_finished.emit(false, reason)
 
 func _finalize_run_score() -> void:
-	if _run_start_msec > 0:
-		last_time_seconds = maxi(0, int((Time.get_ticks_msec() - _run_start_msec) / 1000.0))
-	else:
-		last_time_seconds = 0
+	last_time_seconds = get_elapsed_seconds()
 	last_score = LeaderboardSystem.calculate_score(current_depth, last_time_seconds)
 	_submit_final_score()
 
@@ -187,6 +227,7 @@ func _check_party_alive(fail_reason: String) -> void:
 		if h.is_alive():
 			return
 	_set_phase(RunPhase.GAME_OVER)
+	RunSaveService.clear_save()
 	_finalize_run_score()
 	log_emitted.emit(fail_reason)
 	run_finished.emit(false, fail_reason)
