@@ -24,6 +24,10 @@ var exploration: ExplorationSystem = ExplorationSystem.new()
 var resources: ResourceSystem = ResourceSystem.new()
 var combat: CombatSystem = CombatSystem.new()
 
+var network_client: NetworkClient = null
+var player_guid: String = ""
+var player_nickname: String = "Игрок"
+
 var _pending_enemy_pos: Vector2i = Vector2i(-1, -1)
 var _run_start_msec: int = 0
 var last_time_seconds: int = 0
@@ -42,6 +46,13 @@ func _init() -> void:
 
 	combat.action_executed.connect(_on_combat_action_executed)
 	combat.combat_ended.connect(_on_combat_ended)
+
+func attach_rating_client(p_network_client: NetworkClient, p_guid: String = "", p_nickname: String = "Игрок") -> void:
+	network_client = p_network_client
+	if not p_guid.strip_edges().is_empty():
+		player_guid = p_guid.strip_edges()
+	if not p_nickname.strip_edges().is_empty():
+		player_nickname = p_nickname.strip_edges()
 
 func start_run(p_party: Array[Hero], start_depth: int = 1, seed_value: int = 0) -> void:
 	_run_start_msec = Time.get_ticks_msec()
@@ -147,12 +158,28 @@ func _on_combat_ended(victory: bool, reason: String) -> void:
 		_finalize_run_score()
 		log_emitted.emit("Поражение: %s" % reason)
 		run_finished.emit(false, reason)
+
 func _finalize_run_score() -> void:
 	if _run_start_msec > 0:
 		last_time_seconds = maxi(0, int((Time.get_ticks_msec() - _run_start_msec) / 1000.0))
 	else:
 		last_time_seconds = 0
 	last_score = LeaderboardSystem.calculate_score(current_depth, last_time_seconds)
+	_submit_final_score()
+
+func _submit_final_score() -> void:
+	var guid_to_use := player_guid
+	if guid_to_use.is_empty() and Engine.has_singleton("ProfileManager"):
+		var pm := Engine.get_singleton("ProfileManager")
+		if "player_guid" in pm:
+			guid_to_use = str(pm.player_guid)
+	if network_client != null and network_client.has_method("submit_result"):
+		network_client.submit_result(guid_to_use, player_nickname, last_score, current_depth, last_time_seconds)
+	else:
+		var local_res: Dictionary = LeaderboardSystem.submit_score(guid_to_use, player_nickname, current_depth, last_time_seconds)
+		if local_res.has("entries"):
+			LeaderboardCache.save_leaderboard(local_res["entries"], -1)
+
 func _check_party_alive(fail_reason: String) -> void:
 	if phase == RunPhase.GAME_OVER or phase == RunPhase.VICTORY:
 		return
