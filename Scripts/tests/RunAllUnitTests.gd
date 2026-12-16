@@ -6,7 +6,8 @@ const SUITES := [
 	{"name": "RunController", "path": "res://Scripts/tests/RunControllerTest.gd"},
 	{"name": "DungeonGenerator", "path": "res://Scripts/tests/DungeonGeneratorTest.gd"},
 	{"name": "ResourceSystem", "path": "res://Scripts/tests/ResourceSystemTest.gd"},
-	{"name": "CombatSystem", "path": "res://Scripts/tests/CombatSystemTest.gd"}
+	{"name": "CombatSystem", "path": "res://Scripts/tests/CombatSystemTest.gd"},
+	{"name": "PersistenceAndSaveTest", "path": "res://Scripts/tests/PersistenceAndSaveTest.gd"},
 ]
 
 func _initialize() -> void:
