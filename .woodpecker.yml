@@ -56,7 +56,7 @@ steps:
 
         set "SERVER_PID="
         if exist "%SERVER_SCRIPT%" (
-          powershell -NoProfile -Command "$p = Start-Process -FilePath 'python' -ArgumentList '\"%SERVER_SCRIPT%\"' -PassThru -WindowStyle Hidden; $p.Id" > "%TEMP%\aethra_e2e_server.pid"
+          powershell -NoProfile -Command "$p = Start-Process -FilePath 'py' -ArgumentList '-3','\"%SERVER_SCRIPT%\"' -PassThru -WindowStyle Hidden; $p.Id" > "%TEMP%\aethra_e2e_server.pid"
           set /p SERVER_PID=<"%TEMP%\aethra_e2e_server.pid"
           timeout /t 2 /nobreak >nul
         )
