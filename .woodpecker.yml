@@ -31,9 +31,52 @@ steps:
     commands:
       - |
         echo === [3/4] E2E Tests against Staging ===
-        if not exist "C:\Users\Lis\Desktop\Game\Deploys\staging\DepthsOfAethra.exe" exit /b 1
-        "C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "C:\Users\Lis\Desktop\Game\DepthsOfAethra" --script res://Scripts/tests/run_e2e_tests.gd -- "C:\Users\Lis\Desktop\Game\Deploys\staging"
-        if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+        set "STAGING_DIR=C:\Users\Lis\Desktop\Game\Deploys\staging"
+        set "GODOT_EXE=C:\Users\Lis\Desktop\godot\Godot_v4.7.2-stable_win64_console.exe"
+        set "PROJECT_DIR=C:\Users\Lis\Desktop\Game\DepthsOfAethra"
+        set "SERVER_SCRIPT=%PROJECT_DIR%\server\rating_server.py"
+        set "DATA_FILE=%PROJECT_DIR%\server\leaderboard_data.json"
+        set "BACKUP_FILE=%TEMP%\aethra_leaderboard_backup.json"
+        set "AETHRA_STAGING_URL=http://127.0.0.1:8080"
+
+        if not exist "%STAGING_DIR%\DepthsOfAethra.exe" (
+          echo [ERR] Missing DepthsOfAethra.exe in staging
+          exit /b 1
+        )
+        if not exist "%STAGING_DIR%\VERSION.txt" (
+          echo [ERR] Missing VERSION.txt in staging
+          exit /b 1
+        )
+
+        set "HAD_DATA=0"
+        if exist "%DATA_FILE%" (
+          set "HAD_DATA=1"
+          copy /y "%DATA_FILE%" "%BACKUP_FILE%" >nul
+        )
+
+        set "SERVER_PID="
+        if exist "%SERVER_SCRIPT%" (
+          powershell -NoProfile -Command "$p = Start-Process -FilePath 'python' -ArgumentList '\"%SERVER_SCRIPT%\"' -PassThru -WindowStyle Hidden; $p.Id" > "%TEMP%\aethra_e2e_server.pid"
+          set /p SERVER_PID=<"%TEMP%\aethra_e2e_server.pid"
+          timeout /t 2 /nobreak >nul
+        )
+
+        "%GODOT_EXE%" --headless --path "%PROJECT_DIR%" --script res://Scripts/tests/run_e2e_tests.gd -- "%STAGING_DIR%" --server-url=%AETHRA_STAGING_URL%
+        set "E2E_EXIT=%ERRORLEVEL%"
+
+        if defined SERVER_PID (
+          taskkill /PID %SERVER_PID% /F >nul 2>nul
+        )
+        if exist "%TEMP%\aethra_e2e_server.pid" del /q "%TEMP%\aethra_e2e_server.pid" >nul 2>nul
+
+        if "%HAD_DATA%"=="1" (
+          if exist "%BACKUP_FILE%" copy /y "%BACKUP_FILE%" "%DATA_FILE%" >nul
+        ) else (
+          if exist "%DATA_FILE%" del /q "%DATA_FILE%" >nul
+        )
+        if exist "%BACKUP_FILE%" del /q "%BACKUP_FILE%" >nul
+
+        exit /b %E2E_EXIT%
 
   - name: deploy-production
     image: cmd.exe
